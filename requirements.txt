@@ -1,0 +1,14 @@
+# Core packages used for the paper (Python 3.11, Windows, CUDA 12.1 builds of torch/torchvision).
+# Full pip freeze of the environment: environment_freeze.txt
+imagecorruptions==1.1.2
+matplotlib==3.10.7
+numpy==1.26.4
+opencv-python==4.13.0.92
+pandas==2.3.3
+pillow==12.1.1
+pycocotools==2.0.11
+scikit-image==0.25.2
+scipy==1.15.3
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.3.239
