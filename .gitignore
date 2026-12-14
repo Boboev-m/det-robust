@@ -9,3 +9,18 @@ runs/
 *.pth
 *.npz
 corruptions_*/
+
+check_out/
+paper/
+*.bak
+results/*_pred*/
+results/eval_*_s4*/
+
+# figure / check scripts kept out of the public repo
+make_corruption_contact_sheet.py
+make_corruption_examples.py
+make_qualitative_figures.py
+view_dawn_boxes.py
+check_bdd_labels.py
+check_timeofday_subset.py
+merge_prediction_files.py

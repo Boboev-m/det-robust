@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 
 from ultralytics import YOLO, RTDETR
 
@@ -425,7 +425,8 @@ def predict_ultralytics(
 
 def prepare_torchvision_image(image_path, device):
 
-    image = Image.open(image_path).convert("RGB")
+    # apply the EXIF orientation so the image matches the frame used by OpenCV/Ultralytics and the annotations
+    image = ImageOps.exif_transpose(Image.open(image_path)).convert("RGB")
 
     tensor = pil_to_tensor(image).float() / 255.0
 
