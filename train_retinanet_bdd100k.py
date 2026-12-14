@@ -68,6 +68,17 @@ def set_seed(seed):
 
 
 # ============================================================
+# OPTIONAL NOISE AUGMENTATION
+# ============================================================
+
+def add_gaussian_noise(image, sigma_min, sigma_max):
+    """Add zero-mean Gaussian noise with std ~ U(sigma_min, sigma_max).
+    image: float tensor in [0, 1], shape (3, H, W)."""
+    sigma = random.uniform(sigma_min, sigma_max)
+    return (image + torch.randn_like(image) * sigma).clamp(0.0, 1.0)
+
+
+# ============================================================
 # DATASET
 # ============================================================
 
@@ -79,10 +90,18 @@ class BDD100KDataset(Dataset):
         gt_csv,
         image_list,
         training=False,
+        noise_p=0.0,
+        noise_sigma_min=0.04,
+        noise_sigma_max=0.30,
+        merge_rider=False,
     ):
 
         self.image_root = Path(image_root)
         self.training = training
+        self.noise_p = noise_p
+        self.noise_sigma_min = noise_sigma_min
+        self.noise_sigma_max = noise_sigma_max
+        self.merge_rider = merge_rider
 
         self.gt_df = pd.read_csv(
             gt_csv
@@ -105,6 +124,15 @@ class BDD100KDataset(Dataset):
             for name, group
             in self.gt_df.groupby("image")
         }
+
+        if self.merge_rider:
+            n_rider = int((self.gt_df["class_name"] == "rider").sum())
+            print(f"merge_rider: {n_rider} 'rider' boxes will be mapped to 'person'")
+            if n_rider == 0:
+                raise RuntimeError(
+                    "--merge-rider was given but the GT CSV has no 'rider' rows. "
+                    "Rebuild the GT CSV with riders kept (see prepare_bdd100k_gt.py)."
+                )
 
         print(
             f"Dataset loaded: "
@@ -156,6 +184,9 @@ class BDD100KDataset(Dataset):
                 class_name = (
                     row["class_name"]
                 )
+
+                if self.merge_rider and class_name == "rider":
+                    class_name = "person"
 
                 if class_name not in CLASS_TO_ID:
                     continue
@@ -231,6 +262,22 @@ class BDD100KDataset(Dataset):
                 boxes[:, 2] = (
                     width - old_x1
                 )
+
+        # ----------------------------------------------------
+        # Optional Gaussian-noise augmentation (training only)
+        # ----------------------------------------------------
+
+        if (
+            self.training
+            and self.noise_p > 0
+            and random.random() < self.noise_p
+        ):
+
+            image_tensor = add_gaussian_noise(
+                image_tensor,
+                self.noise_sigma_min,
+                self.noise_sigma_max,
+            )
 
         target = {
             "boxes": boxes,
@@ -537,6 +584,9 @@ def create_dev_coco_gt(
             class_name = (
                 row["class_name"]
             )
+
+            if dataset.merge_rider and class_name == "rider":
+                class_name = "person"
 
             if class_name not in CLASS_TO_ID:
                 continue
@@ -875,6 +925,10 @@ def main(args):
         gt_csv=args.gt,
         image_list=args.train_list,
         training=True,
+        noise_p=args.noise_p,
+        noise_sigma_min=args.noise_sigma_min,
+        noise_sigma_max=args.noise_sigma_max,
+        merge_rider=args.merge_rider,
     )
 
     print(
@@ -886,6 +940,7 @@ def main(args):
         gt_csv=args.gt,
         image_list=args.dev_list,
         training=False,
+        merge_rider=args.merge_rider,
     )
 
     # ========================================================
@@ -1351,6 +1406,31 @@ if __name__ == "__main__":
         "--seed",
         type=int,
         default=42,
+    )
+
+    parser.add_argument(
+        "--noise-p",
+        type=float,
+        default=0.0,
+        help="probability of Gaussian-noise augmentation per training image (0 = off)",
+    )
+
+    parser.add_argument(
+        "--noise-sigma-min",
+        type=float,
+        default=0.04,
+    )
+
+    parser.add_argument(
+        "--noise-sigma-max",
+        type=float,
+        default=0.30,
+    )
+
+    parser.add_argument(
+        "--merge-rider",
+        action="store_true",
+        help="map 'rider' boxes to 'person' (needs a GT CSV that keeps rider rows)",
     )
 
     args = parser.parse_args()

@@ -28,7 +28,14 @@ def main(
     image_dir,
     label_dir,
     output_csv,    
+    keep_riders=False,
 ):
+
+    # Optional: also keep BDD100K 'rider' boxes (class name 'rider').
+    # Default is the original behaviour (riders dropped).
+    class_map = dict(CLASS_MAP)
+    if keep_riders:
+        class_map["rider"] = "rider"
 
     image_dir = Path(image_dir)
     label_dir = Path(label_dir)
@@ -121,7 +128,7 @@ def main(
                 "category"
             )
 
-            if category not in CLASS_MAP:
+            if category not in class_map:
                 continue
 
             box = obj.get(
@@ -195,7 +202,7 @@ def main(
                         iamge_name,
 
                     "class_name":
-                    CLASS_MAP[
+                    class_map[
                         category
                     ],
 
@@ -343,6 +350,12 @@ if __name__ == "__main__":
         "data/bdd100k_train_gt.csv",
     )
 
+    parser.add_argument(
+        "--keep-riders",
+        action="store_true",
+        help="also keep 'rider' boxes (default: dropped)",
+    )
+
     args = parser.parse_args()
 
     main(
@@ -354,4 +367,7 @@ if __name__ == "__main__":
 
         output_csv=
             args.output,
+
+        keep_riders=
+            args.keep_riders,
     )
