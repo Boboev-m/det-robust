@@ -2,7 +2,9 @@
 
 Repository: https://github.com/Boboev-m/det-robust
 
-Code and result tables for the paper *Does Fine-Tuning on Road-Scene Data Make Object Detectors More Robust? An Empirical Study of Image Corruptions on BDD100K and DAWN*.
+Archived release (v1.0.0): [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25194164.svg)](https://doi.org/10.5281/zenodo.25194164)
+
+Code and result tables for the paper *Does Fine-Tuning on Road-Scene Data Make Object Detectors More Robust? Gains, Failures, and a Noise-Augmentation Remedy*.
 
 Detectors: YOLOv8n, RT-DETR-L (Ultralytics), Faster R-CNN, RetinaNet (torchvision), each zero-shot (COCO weights) and fine-tuned on BDD100K.
 Corruptions: fog, rain, low light, motion blur, defocus blur, Gaussian noise, severities 1-5. Test set: 1,250 daytime BDD100K validation images; external check: DAWN (1,027 images).
