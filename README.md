@@ -56,7 +56,26 @@ The two `.ps1` scripts are PowerShell (Windows). On Linux/macOS run the same `py
 `results/eval_final` (fine-tuned), `results/eval_all_daytime_zeroshot` (zero-shot), `results/finetune_effect_final`, `results/dawn_final` and `paper_outputs/` (all paper tables as CSV/LaTeX and figures).
 
 ## Fine-tuned weights
-Download: https://drive.google.com/drive/folders/1B7APdm1wxcOqu48fHK0eM_0_j14B3rP9 (a permanent archive, e.g. Zenodo, will be added). The Ultralytics models (YOLOv8n, RT-DETR-L) are subject to the Ultralytics license (AGPL-3.0 unless a separate license is obtained); the torchvision models follow the licenses of their COCO-pretrained weights.
+
+Download: https://drive.google.com/drive/folders/1B7APdm1wxcOqu48fHK0eM_0_j14B3rP9 (a permanent archive, e.g. Zenodo, will be added).
+
+Weights for the paper *Does Fine-Tuning on Road-Scene Data Make Object Detectors More Robust? Gains, Failures, and a Noise-Augmentation Remedy* — code: https://github.com/Boboev-m/det-robust (DOI [10.5281/zenodo.25194164](https://doi.org/10.5281/zenodo.25194164)).
+
+**Naming:** `<model>_<baseline|noise>_<seed>`
+- `baseline` = fine-tuned on BDD100K with clean images
+- `noise` = same recipe plus Gaussian-noise augmentation (p = 0.5, sigma 0.04–0.30)
+- `s42` / `s43` = random seed
+
+Each file is the best checkpoint on the clean development set.
+
+| Model | Format | Runs provided |
+|---|---|---|
+| Faster R-CNN | torchvision (`.pth`) | baseline + noise, seeds 42 and 43 |
+| RetinaNet | torchvision (`.pth`) | baseline + noise, seeds 42 and 43 |
+| YOLOv8n | Ultralytics (`.pt`) | baseline + noise, seeds 42 and 43 |
+| RT-DETR-L | Ultralytics (`.pt`) | seed 42 only, no noise augmentation |
+
+The Ultralytics models (YOLOv8n, RT-DETR-L) are subject to the Ultralytics license (AGPL-3.0 unless a separate license is obtained); the torchvision models follow the licenses of their COCO-pretrained weights. The dataset (BDD100K) is not included; see its own license.
 
 ## Notes
 - Final fine-tuned torchvision weights: `runs/faster_rcnn_v2/best.pth` and `runs/retinanet_v2/best.pth` (written by `train_faster_rcnn_bdd100k.py` / `train_retinanet_bdd100k.py`); YOLOv8n and RT-DETR-L: `runs/bdd100k_finetune_final/*/weights/best.pt`.
