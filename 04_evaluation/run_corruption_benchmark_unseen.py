@@ -10,7 +10,7 @@ ALL_CORRUPTIONS = [
     "motion_blur",
     "defocus_blur",
     "gaussian_noise",
-    "low_light",
+    "low_light", "shot_noise", "impulse_noise", "speckle_noise",
 ]
 
 DEFAULT_SEVERITIES = [1, 2, 3, 4, 5]
@@ -252,7 +252,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--inference-script",
-        default="common_inference.py",
+        default=str(Path(__file__).resolve().parent / "common_inference.py"),
     )
 
     parser.add_argument(

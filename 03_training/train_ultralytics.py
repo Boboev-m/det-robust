@@ -5,8 +5,8 @@ Fine-tunes YOLOv8n or RT-DETR-L (Ultralytics) on the 7-class BDD100K training sp
 used in the paper (taken from the runs' args.yaml): 640 px, patience 10, seed 42, close_mosaic 10,
 optimizer 'auto', lr0 0.01, weight decay 0.0005, default Ultralytics augmentation.
 
-  python train_ultralytics.py --model yolov8n  --data data/bdd100k_yolo/bdd100k.yaml   # 50 epochs, batch 16
-  python train_ultralytics.py --model rtdetr-l --data data/bdd100k_yolo/bdd100k.yaml   # 50 epochs, batch 8
+  python 03_training/train_ultralytics.py --model yolov8n  --data data/bdd100k_yolo/bdd100k.yaml   # 50 epochs, batch 16
+  python 03_training/train_ultralytics.py --model rtdetr-l --data data/bdd100k_yolo/bdd100k.yaml   # 50 epochs, batch 8
 
 (The paper's RT-DETR-L run stopped by early stopping after 26 epochs; best epoch 16.)
 Edit the 'path:' line of bdd100k.yaml (written by prepare_yolo_bdd100k.py) to your local folder first.

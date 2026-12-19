@@ -12,10 +12,10 @@ at module level on purpose; training is under the __main__ guard.
 
 Examples (from the repository root):
   # quick visual check (a few minutes): look at runs\\noise_check\\train_batch0.jpg afterwards
-  python extra_experiments/train_ultralytics_noise.py --base-args runs/bdd100k_finetune_final\\rtdetr_l_bdd100k\\args.yaml --name noise_check --epochs 1 --fraction 0.003 --seed 42
+  python 03_training/train_ultralytics_noise.py --base-args runs/bdd100k_finetune_final\\rtdetr_l_bdd100k\\args.yaml --name noise_check --epochs 1 --fraction 0.003 --seed 42
 
   # real runs
-  python extra_experiments/train_ultralytics_noise.py --base-args runs/bdd100k_finetune_final\\rtdetr_l_bdd100k\\args.yaml --name rtdetr_l_noise_s42 --seed 42
+  python 03_training/train_ultralytics_noise.py --base-args runs/bdd100k_finetune_final\\rtdetr_l_bdd100k\\args.yaml --name rtdetr_l_noise_s42 --seed 42
 """
 import argparse
 import os

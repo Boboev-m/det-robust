@@ -15,7 +15,7 @@ and the fine-tuned predictions on each subset, and the difference (fine-tuned mi
 zero-shot) gets a paired image-level bootstrap 95% CI (default 200 resamples, seed 42).
 
 Usage (from the project folder):
-  python dawn_person_split.py ^
+  python 04_evaluation/dawn_person_split.py ^
       --gt dawn_gt.csv ^
       --zeroshot results\\dawn_v3_pred\\zeroshot.csv ^
       --finetuned results\\dawn_v3_pred\\finetuned.csv ^
