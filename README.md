@@ -75,7 +75,9 @@ The two `.ps1` scripts are PowerShell (Windows). On Linux/macOS run the same `py
 
 ## Fine-tuned weights
 
-Download: https://drive.google.com/drive/folders/1B7APdm1wxcOqu48fHK0eM_0_j14B3rP9 (a permanent archive, e.g. Zenodo, will be added).
+Download (Zenodo, v1.0.0, CC BY 4.0): [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25227080.svg)](https://doi.org/10.5281/zenodo.25227080)
+
+The record holds five zip files: `faster_rcnn.zip`, `retinanet_baseline.zip`, `retinanet_noise.zip`, `rt_detr.zip` and `yolov8n.zip`. Inside each zip there is one folder per checkpoint, named as below, and the weights file in it is `best.pth` (torchvision) or `best.pt` (Ultralytics).
 
 Weights for the paper *Does Fine-Tuning on Road-Scene Data Make Object Detectors More Robust? Gains, Failures, and a Noise-Augmentation Remedy* — code: https://github.com/Boboev-m/det-robust (DOI [10.5281/zenodo.25194164](https://doi.org/10.5281/zenodo.25194164)).
 
